@@ -1,0 +1,1279 @@
+/* ==========================================================================
+   HOTEL MANAGEMENT SYSTEM - LUXURY BLACK & GOLD THEME
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    /* Required Brand Colors */
+    --primary-gold: #D4AF37;
+    --dark-gold: #B8860B;
+    --black: #000000;
+    --main-bg: #121212;
+    --card-bg: #1E1E1E;
+    --white-text: #FFFFFF;
+    --light-gold: #F5D76E;
+    --border-color: #3A3A3A;
+
+    /* Theme Aliases */
+    --primary: #D4AF37;
+    --primary-hover: #F5D76E;
+    --sidebar-bg: #0A0A0A;
+    --surface-dark: #181818;
+    --surface-hover: rgba(212, 175, 55, 0.08);
+
+    /* Luxury Gradients */
+    --gold-gradient: linear-gradient(135deg, #F5D76E 0%, #D4AF37 50%, #B8860B 100%);
+    --gold-gradient-hover: linear-gradient(135deg, #FFF099 0%, #E6C34E 50%, #C99718 100%);
+    --card-gradient: linear-gradient(145deg, #222222 0%, #1a1a1a 100%);
+    --gold-glow: 0 4px 20px rgba(212, 175, 55, 0.25);
+    --gold-glow-lg: 0 8px 30px rgba(212, 175, 55, 0.35);
+
+    /* Secondary Status Colors */
+    --success: #10B981;
+    --warning: #F59E0B;
+    --danger: #EF4444;
+    --info: #0EA5E9;
+    --secondary: #94A3B8;
+
+    /* Transitions */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* ==========================================================================
+   Base & Typography
+   ========================================================================== */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--main-bg);
+    color: var(--white-text);
+    min-height: 100vh;
+    overflow-x: hidden;
+    letter-spacing: -0.01em;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--white-text);
+}
+
+a {
+    color: var(--light-gold);
+    text-decoration: none;
+    transition: var(--transition-smooth);
+}
+
+a:hover {
+    color: var(--primary-gold);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #0A0A0A;
+}
+::-webkit-scrollbar-thumb {
+    background: #3A3A3A;
+    border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-gold);
+}
+
+/* ==========================================================================
+   App Layout (Sidebar + Main Content Wrapper)
+   ========================================================================== */
+.app-wrapper {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+    background-color: var(--main-bg);
+    position: relative;
+}
+
+/* Collapsible Sidebar */
+.app-sidebar {
+    width: 270px;
+    min-width: 270px;
+    max-width: 270px;
+    background: var(--sidebar-bg);
+    border-right: 1px solid var(--border-color);
+    box-shadow: 10px 0 30px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    z-index: 1050;
+    transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+                min-width 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+                max-width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Collapsed Sidebar State */
+.app-sidebar.collapsed {
+    width: 80px;
+    min-width: 80px;
+    max-width: 80px;
+}
+
+/* Sidebar Header / Brand */
+.sidebar-header {
+    padding: 1.5rem 1.25rem 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border-color);
+    position: relative;
+}
+
+.brand-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+}
+
+.brand-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--gold-gradient);
+    color: var(--black);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+    font-weight: 700;
+    box-shadow: var(--gold-glow);
+    flex-shrink: 0;
+}
+
+.brand-text {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: opacity 0.25s ease, max-width 0.25s ease;
+    white-space: nowrap;
+}
+
+.brand-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--white-text);
+    line-height: 1.2;
+}
+
+.brand-subtitle {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--light-gold);
+    font-weight: 600;
+}
+
+/* Sidebar Toggle Arrow Button */
+.sidebar-toggle-btn {
+    position: absolute;
+    right: -14px;
+    top: 26px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #1E1E1E;
+    border: 1.5px solid var(--primary-gold);
+    color: var(--light-gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 1100;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+    transition: var(--transition-bounce);
+    padding: 0;
+}
+
+.sidebar-toggle-btn:hover {
+    background: var(--primary-gold);
+    color: var(--black);
+    transform: scale(1.15);
+    box-shadow: var(--gold-glow);
+}
+
+.sidebar-toggle-btn i {
+    font-size: 0.9rem;
+    transition: transform 0.3s ease;
+}
+
+/* Collapsed Header & Brand Handling */
+.app-sidebar.collapsed .brand-text {
+    opacity: 0;
+    max-width: 0;
+    display: none;
+}
+
+.app-sidebar.collapsed .sidebar-header {
+    justify-content: center;
+    padding: 1.25rem 0.5rem;
+}
+
+/* Sidebar Navigation */
+.sidebar-nav {
+    flex: 1;
+    padding: 1rem 0.75rem;
+    overflow-y: auto;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.sidebar-nav-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #777777;
+    padding: 0.75rem 0.75rem 0.25rem;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: opacity 0.2s ease;
+}
+
+.app-sidebar.collapsed .sidebar-nav-label {
+    display: none;
+}
+
+.sidebar-nav .nav-link {
+    color: #D1D5DB !important;
+    font-weight: 500;
+    font-size: 0.95rem;
+    padding: 0.8rem 1rem;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    transition: var(--transition-bounce);
+    position: relative;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.sidebar-nav .nav-link i {
+    font-size: 1.25rem;
+    color: var(--primary-gold);
+    transition: var(--transition-bounce);
+    flex-shrink: 0;
+    width: 24px;
+    text-align: center;
+}
+
+.sidebar-nav .nav-link .nav-text {
+    transition: opacity 0.2s ease;
+}
+
+.sidebar-nav .nav-link:hover {
+    color: var(--white-text) !important;
+    background: var(--surface-hover);
+    transform: translateX(4px);
+    border-left: 3px solid var(--primary-gold);
+}
+
+.sidebar-nav .nav-link:hover i {
+    transform: scale(1.15);
+    color: var(--light-gold);
+}
+
+/* Active Nav Item */
+.sidebar-nav .nav-link.active {
+    background: var(--gold-gradient) !important;
+    color: var(--black) !important;
+    font-weight: 700;
+    box-shadow: var(--gold-glow);
+}
+
+.sidebar-nav .nav-link.active i {
+    color: var(--black) !important;
+    transform: scale(1.1);
+}
+
+.sidebar-nav .nav-link.active:hover {
+    transform: none;
+    border-left: none;
+}
+
+/* Collapsed Nav Behavior */
+.app-sidebar.collapsed .sidebar-nav {
+    padding: 1rem 0.5rem;
+}
+
+.app-sidebar.collapsed .sidebar-nav .nav-link {
+    justify-content: center;
+    padding: 0.85rem 0;
+    gap: 0;
+}
+
+.app-sidebar.collapsed .sidebar-nav .nav-link .nav-text {
+    display: none;
+}
+
+.app-sidebar.collapsed .sidebar-nav .nav-link i {
+    margin: 0;
+    font-size: 1.35rem;
+}
+
+.app-sidebar.collapsed .sidebar-nav .nav-link:hover {
+    transform: none;
+    border-left: none;
+    background: var(--surface-hover);
+}
+
+.sidebar-divider {
+    border-top: 1px solid var(--border-color);
+    margin: 0.75rem 0;
+    opacity: 0.6;
+}
+
+/* Sidebar User Footer */
+.sidebar-footer {
+    padding: 1rem;
+    border-top: 1px solid var(--border-color);
+    background: #080808;
+}
+
+.sidebar-user-card {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    overflow: hidden;
+}
+
+.sidebar-user-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #252525;
+    border: 1.5px solid var(--primary-gold);
+    color: var(--light-gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+.sidebar-user-info {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.sidebar-user-name {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--white-text);
+    line-height: 1.2;
+}
+
+.sidebar-user-role {
+    font-size: 0.72rem;
+    color: var(--light-gold);
+    text-transform: capitalize;
+}
+
+.app-sidebar.collapsed .sidebar-footer {
+    padding: 1rem 0.5rem;
+    display: flex;
+    justify-content: center;
+}
+
+.app-sidebar.collapsed .sidebar-user-info {
+    display: none;
+}
+
+/* ==========================================================================
+   Main Content Area with Background Images
+   ========================================================================== */
+.app-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Admin Dashboard Background Image with Dark Overlay */
+.admin-layout .app-main {
+    background: linear-gradient(135deg, rgba(18, 18, 18, 0.91) 0%, rgba(10, 10, 10, 0.95) 100%),
+                url('../img/admin_bg.jpg') no-repeat center center fixed;
+    background-size: cover;
+}
+
+/* Receptionist Dashboard Background Image with Matching Dark Overlay */
+.receptionist-layout .app-main {
+    background: linear-gradient(135deg, rgba(18, 18, 18, 0.91) 0%, rgba(10, 10, 10, 0.95) 100%),
+                url('../img/reception_bg.jpg') no-repeat center center fixed;
+    background-size: cover;
+}
+
+/* Fallback for general dashboard pages */
+.general-layout .app-main {
+    background-color: var(--main-bg);
+}
+
+.app-content {
+    padding: 2.25rem 2.5rem;
+    flex: 1;
+}
+
+@media (max-width: 768px) {
+    .app-content {
+        padding: 1.25rem 1rem;
+    }
+}
+
+/* Top Bar / Header */
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.dashboard-title {
+    font-size: 1.85rem;
+    font-weight: 700;
+    color: var(--white-text);
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.dashboard-title i {
+    color: var(--primary-gold);
+}
+
+.dashboard-subtitle {
+    color: #A0A0A0;
+    font-size: 0.92rem;
+    margin-top: 0.25rem;
+    margin-bottom: 0;
+}
+
+.dashboard-badge-date {
+    background: rgba(30, 30, 30, 0.85);
+    border: 1px solid var(--border-color);
+    padding: 0.6rem 1.15rem;
+    border-radius: 9999px;
+    font-size: 0.85rem;
+    color: var(--light-gold);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    backdrop-filter: blur(8px);
+}
+
+/* ==========================================================================
+   Luxury Cards & Stat Cards
+   ========================================================================== */
+.card, .table-card {
+    background: var(--card-bg) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 18px !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45) !important;
+    backdrop-filter: blur(12px);
+    overflow: hidden;
+    color: var(--white-text);
+    margin-bottom: 1.75rem;
+    transition: var(--transition-smooth);
+}
+
+.card:hover, .table-card:hover {
+    border-color: #4A4A4A !important;
+}
+
+.card-header, .table-card .card-header {
+    background: #171717 !important;
+    border-bottom: 1px solid var(--border-color) !important;
+    padding: 1.25rem 1.5rem !important;
+    color: var(--white-text) !important;
+}
+
+.card-header h5, .table-card .card-header h5 {
+    color: var(--light-gold) !important;
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.card-body, .table-card .card-body {
+    padding: 1.5rem;
+    color: var(--white-text);
+}
+
+/* Stat Cards */
+.stat-card {
+    background: linear-gradient(145deg, #222222 0%, #1a1a1a 100%) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 18px !important;
+    padding: 1.35rem 1.5rem;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    transition: var(--transition-bounce);
+    height: 100%;
+}
+
+.stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--gold-gradient);
+    border-radius: 4px 0 0 4px;
+}
+
+.stat-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--primary-gold) !important;
+    box-shadow: 0 16px 35px rgba(0, 0, 0, 0.5), 0 0 15px rgba(212, 175, 55, 0.2);
+}
+
+.stat-card .stat-label {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 700;
+    color: var(--light-gold);
+    margin-bottom: 0.5rem;
+}
+
+.stat-card .stat-value {
+    font-family: 'Outfit', sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--white-text);
+    line-height: 1.1;
+    margin-bottom: 0;
+}
+
+.stat-card .stat-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: rgba(212, 175, 55, 0.12);
+    border: 1px solid rgba(212, 175, 55, 0.25);
+    color: var(--primary-gold);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    backdrop-filter: blur(4px);
+    transition: var(--transition-bounce);
+}
+
+.stat-card:hover .stat-icon {
+    transform: scale(1.1) rotate(4deg);
+    background: var(--gold-gradient);
+    color: var(--black);
+    box-shadow: var(--gold-glow);
+}
+
+/* Stat card specific accent variations */
+.stat-card.accent-success::before { background: linear-gradient(180deg, #10B981, #059669); }
+.stat-card.accent-warning::before { background: linear-gradient(180deg, #F59E0B, #D97706); }
+.stat-card.accent-danger::before { background: linear-gradient(180deg, #EF4444, #DC2626); }
+.stat-card.accent-info::before { background: linear-gradient(180deg, #0EA5E9, #0284C7); }
+
+/* Override legacy stat-card bg classes */
+.stat-card.bg-primary,
+.stat-card.bg-success,
+.stat-card.bg-warning,
+.stat-card.bg-danger,
+.stat-card.bg-info,
+.stat-card.bg-secondary,
+.stat-card.bg-dark {
+    background: linear-gradient(145deg, #222222 0%, #1a1a1a 100%) !important;
+    color: var(--white-text) !important;
+}
+
+/* ==========================================================================
+   Buttons (Black & Gold)
+   ========================================================================== */
+.btn {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 600;
+    padding: 0.65rem 1.35rem;
+    border-radius: 12px;
+    transition: var(--transition-bounce);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-size: 0.92rem;
+}
+
+/* Primary Gold Button */
+.btn-primary, .btn-gold {
+    background: var(--gold-gradient) !important;
+    color: var(--black) !important;
+    border: none !important;
+    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3) !important;
+    font-weight: 700 !important;
+}
+
+.btn-primary:hover, .btn-gold:hover,
+.btn-primary:focus, .btn-gold:focus {
+    background: var(--gold-gradient-hover) !important;
+    color: var(--black) !important;
+    transform: translateY(-2px);
+    box-shadow: var(--gold-glow-lg) !important;
+}
+
+/* Outline Gold Button */
+.btn-outline-primary, .btn-outline-gold {
+    border: 1.5px solid var(--primary-gold) !important;
+    color: var(--light-gold) !important;
+    background: transparent !important;
+}
+
+.btn-outline-primary:hover, .btn-outline-gold:hover {
+    background: var(--primary-gold) !important;
+    color: var(--black) !important;
+    transform: translateY(-2px);
+    box-shadow: var(--gold-glow) !important;
+}
+
+/* Secondary Button */
+.btn-secondary {
+    background: #2A2A2A !important;
+    border: 1px solid var(--border-color) !important;
+    color: var(--white-text) !important;
+}
+
+.btn-secondary:hover {
+    background: #353535 !important;
+    color: var(--white-text) !important;
+    border-color: #555555 !important;
+    transform: translateY(-2px);
+}
+
+/* Success Button */
+.btn-success {
+    background: linear-gradient(135deg, #10B981 0%, #059669 100%) !important;
+    border: none !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 4px 15px rgba(16, 185, 129, 0.25) !important;
+}
+
+.btn-success:hover {
+    background: linear-gradient(135deg, #34D399 0%, #10B981 100%) !important;
+    color: #FFFFFF !important;
+    transform: translateY(-2px);
+}
+
+/* Warning Button */
+.btn-warning {
+    background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%) !important;
+    border: none !important;
+    color: var(--black) !important;
+    font-weight: 700 !important;
+    box-shadow: 0 4px 15px rgba(245, 158, 11, 0.25) !important;
+}
+
+.btn-warning:hover {
+    background: linear-gradient(135deg, #FBBF24 0%, #F59E0B 100%) !important;
+    color: var(--black) !important;
+    transform: translateY(-2px);
+}
+
+/* Danger Button */
+.btn-danger {
+    background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%) !important;
+    border: none !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 4px 15px rgba(239, 68, 68, 0.25) !important;
+}
+
+.btn-danger:hover {
+    background: linear-gradient(135deg, #F87171 0%, #EF4444 100%) !important;
+    color: #FFFFFF !important;
+    transform: translateY(-2px);
+}
+
+/* Info Button */
+.btn-info {
+    background: linear-gradient(135deg, #0EA5E9 0%, #0284C7 100%) !important;
+    border: none !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 4px 15px rgba(14, 165, 233, 0.25) !important;
+}
+
+.btn-info:hover {
+    background: linear-gradient(135deg, #38BDF8 0%, #0EA5E9 100%) !important;
+    color: #FFFFFF !important;
+    transform: translateY(-2px);
+}
+
+/* Small Buttons */
+.btn-sm {
+    padding: 0.4rem 0.85rem;
+    font-size: 0.82rem;
+    border-radius: 8px;
+}
+
+/* ==========================================================================
+   Forms & Inputs (Dark Theme with Gold Focus)
+   ========================================================================== */
+.form-label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--light-gold);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.45rem;
+}
+
+.form-control, .form-select {
+    font-size: 0.95rem;
+    font-weight: 500;
+    padding: 0.75rem 1rem;
+    border-radius: 12px;
+    border: 1.5px solid var(--border-color) !important;
+    background-color: #171717 !important;
+    color: var(--white-text) !important;
+    transition: var(--transition-smooth);
+}
+
+.form-control::placeholder {
+    color: #777777;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--primary-gold) !important;
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.25) !important;
+    background-color: #1A1A1A !important;
+    color: var(--white-text) !important;
+}
+
+.form-control:disabled, .form-control[readonly] {
+    background-color: #242424 !important;
+    color: #8E8E8E !important;
+    border-color: #333333 !important;
+}
+
+.form-select option {
+    background-color: #1A1A1A;
+    color: var(--white-text);
+}
+
+.form-check-input {
+    background-color: #171717;
+    border-color: var(--border-color);
+}
+
+.form-check-input:checked {
+    background-color: var(--primary-gold);
+    border-color: var(--primary-gold);
+}
+
+.input-group-text {
+    background-color: #222222;
+    border: 1.5px solid var(--border-color);
+    color: var(--light-gold);
+}
+
+/* ==========================================================================
+   Tables & DataTables
+   ========================================================================== */
+.table {
+    margin-bottom: 0;
+    color: var(--white-text);
+    border-color: var(--border-color);
+}
+
+.table th {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    color: var(--light-gold) !important;
+    background: #161616 !important;
+    border-bottom: 2px solid var(--border-color) !important;
+    padding: 1rem 0.85rem;
+    white-space: nowrap;
+}
+
+.table td {
+    padding: 1rem 0.85rem;
+    font-size: 0.92rem;
+    color: var(--white-text) !important;
+    border-bottom: 1px solid #2B2B2B !important;
+    vertical-align: middle;
+    background: transparent !important;
+}
+
+.table tbody tr {
+    transition: var(--transition-smooth);
+}
+
+.table tbody tr:hover {
+    background-color: var(--surface-hover) !important;
+}
+
+/* DataTables Controls Dark & Gold Styling */
+.dataTables_wrapper {
+    color: #CCCCCC !important;
+    padding: 0.5rem 0;
+}
+
+.dataTables_wrapper .dataTables_length,
+.dataTables_wrapper .dataTables_filter,
+.dataTables_wrapper .dataTables_info,
+.dataTables_wrapper .dataTables_processing,
+.dataTables_wrapper .dataTables_paginate {
+    color: #CCCCCC !important;
+    margin-bottom: 1rem;
+}
+
+.dataTables_wrapper .dataTables_filter input {
+    background-color: #171717 !important;
+    border: 1.5px solid var(--border-color) !important;
+    border-radius: 10px !important;
+    padding: 0.4rem 0.85rem !important;
+    margin-left: 0.5rem !important;
+    color: var(--white-text) !important;
+    transition: var(--transition-smooth);
+}
+
+.dataTables_wrapper .dataTables_filter input:focus {
+    border-color: var(--primary-gold) !important;
+    outline: none !important;
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.25) !important;
+}
+
+.dataTables_wrapper .dataTables_length select {
+    background-color: #171717 !important;
+    border: 1.5px solid var(--border-color) !important;
+    border-radius: 10px !important;
+    padding: 0.35rem 1.75rem 0.35rem 0.65rem !important;
+    color: var(--white-text) !important;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button {
+    color: #CCCCCC !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 8px !important;
+    padding: 0.4em 0.85em !important;
+    margin: 0 2px !important;
+    background: #1A1A1A !important;
+    transition: var(--transition-smooth);
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button:hover {
+    background: var(--surface-hover) !important;
+    color: var(--light-gold) !important;
+    border-color: var(--primary-gold) !important;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button.current,
+.dataTables_wrapper .dataTables_paginate .paginate_button.current:hover {
+    background: var(--gold-gradient) !important;
+    color: var(--black) !important;
+    font-weight: 700 !important;
+    border-color: var(--primary-gold) !important;
+    box-shadow: var(--gold-glow);
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button.disabled,
+.dataTables_wrapper .dataTables_paginate .paginate_button.disabled:hover {
+    color: #555555 !important;
+    border-color: #2A2A2A !important;
+    background: #141414 !important;
+}
+
+/* ==========================================================================
+   Badges (High-Contrast Glow)
+   ========================================================================== */
+.badge {
+    padding: 0.45em 0.85em;
+    font-weight: 700;
+    font-size: 0.74rem;
+    border-radius: 9999px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.badge.bg-primary {
+    background-color: rgba(212, 175, 55, 0.18) !important;
+    color: var(--light-gold) !important;
+    border: 1px solid var(--primary-gold);
+}
+
+.badge.bg-success {
+    background-color: rgba(16, 185, 129, 0.18) !important;
+    color: #34D399 !important;
+    border: 1px solid #10B981;
+}
+
+.badge.bg-warning {
+    background-color: rgba(245, 158, 11, 0.18) !important;
+    color: #FBBF24 !important;
+    border: 1px solid #F59E0B;
+}
+
+.badge.bg-danger {
+    background-color: rgba(239, 68, 68, 0.18) !important;
+    color: #F87171 !important;
+    border: 1px solid #EF4444;
+}
+
+.badge.bg-info {
+    background-color: rgba(14, 165, 233, 0.18) !important;
+    color: #38BDF8 !important;
+    border: 1px solid #0EA5E9;
+}
+
+.badge.bg-secondary {
+    background-color: rgba(148, 163, 184, 0.18) !important;
+    color: #E2E8F0 !important;
+    border: 1px solid #64748B;
+}
+
+.badge.bg-dark {
+    background-color: rgba(255, 255, 255, 0.08) !important;
+    color: var(--white-text) !important;
+    border: 1px solid var(--border-color);
+}
+
+/* ==========================================================================
+   Modals & Dialogs
+   ========================================================================== */
+.modal-content {
+    background: #1A1A1A !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 20px !important;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8) !important;
+    color: var(--white-text);
+    overflow: hidden;
+}
+
+.modal-header {
+    background: #141414 !important;
+    border-bottom: 1px solid var(--border-color) !important;
+    padding: 1.35rem 1.6rem !important;
+}
+
+.modal-header .modal-title {
+    color: var(--light-gold) !important;
+    font-weight: 700;
+}
+
+.modal-footer {
+    background: #141414 !important;
+    border-top: 1px solid var(--border-color) !important;
+    padding: 1.15rem 1.6rem !important;
+}
+
+.btn-close {
+    filter: invert(1) brightness(1.5);
+    opacity: 0.75;
+}
+
+.btn-close:hover {
+    opacity: 1;
+}
+
+/* ==========================================================================
+   Alerts & Notifications
+   ========================================================================== */
+.alert {
+    border-radius: 14px;
+    padding: 1rem 1.25rem;
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+    border: 1px solid transparent;
+}
+
+.alert-success {
+    background: rgba(16, 185, 129, 0.15) !important;
+    border-color: rgba(16, 185, 129, 0.4) !important;
+    color: #A7F3D0 !important;
+}
+
+.alert-danger {
+    background: rgba(239, 68, 68, 0.15) !important;
+    border-color: rgba(239, 68, 68, 0.4) !important;
+    color: #FECDD3 !important;
+}
+
+.alert-info {
+    background: rgba(14, 165, 233, 0.15) !important;
+    border-color: rgba(14, 165, 233, 0.4) !important;
+    color: #BAE6FD !important;
+}
+
+.alert-warning {
+    background: rgba(245, 158, 11, 0.15) !important;
+    border-color: rgba(245, 158, 11, 0.4) !important;
+    color: #FDE68A !important;
+}
+
+/* SweetAlert2 Theme */
+.swal2-popup {
+    background: #1E1E1E !important;
+    color: var(--white-text) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 20px !important;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8) !important;
+}
+
+.swal2-title {
+    color: var(--light-gold) !important;
+    font-family: 'Outfit', sans-serif !important;
+}
+
+.swal2-html-container {
+    color: #D1D5DB !important;
+}
+
+.swal2-confirm {
+    background: var(--gold-gradient) !important;
+    color: var(--black) !important;
+    font-weight: 700 !important;
+    border: none !important;
+    border-radius: 10px !important;
+    box-shadow: var(--gold-glow) !important;
+}
+
+.swal2-cancel {
+    background: #2A2A2A !important;
+    color: var(--white-text) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 10px !important;
+}
+
+/* ==========================================================================
+   Tooltips (Bootstrap 5 Custom)
+   ========================================================================== */
+.tooltip-inner {
+    background: #000000 !important;
+    color: var(--light-gold) !important;
+    border: 1px solid var(--primary-gold) !important;
+    border-radius: 8px !important;
+    padding: 0.4rem 0.8rem !important;
+    font-size: 0.8rem !important;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6) !important;
+}
+
+.bs-tooltip-end .tooltip-arrow::before {
+    border-right-color: var(--primary-gold) !important;
+}
+
+/* ==========================================================================
+   Receptionist & Front Desk Action Cards
+   ========================================================================== */
+.frontdesk-action-card {
+    background: linear-gradient(145deg, #222222 0%, #191919 100%);
+    border: 1.5px solid var(--border-color);
+    border-radius: 18px;
+    padding: 1.75rem 1.25rem;
+    text-align: center;
+    color: var(--white-text);
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition-bounce);
+    height: 100%;
+}
+
+.frontdesk-action-card .action-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 16px;
+    background: rgba(212, 175, 55, 0.12);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    color: var(--primary-gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.85rem;
+    margin-bottom: 1rem;
+    transition: var(--transition-bounce);
+}
+
+.frontdesk-action-card .action-title {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--white-text);
+    margin-bottom: 0.35rem;
+}
+
+.frontdesk-action-card .action-desc {
+    font-size: 0.82rem;
+    color: #9E9E9E;
+    margin-bottom: 0;
+}
+
+.frontdesk-action-card:hover {
+    border-color: var(--primary-gold);
+    transform: translateY(-6px);
+    box-shadow: 0 16px 35px rgba(0, 0, 0, 0.5), 0 0 20px rgba(212, 175, 55, 0.25);
+    color: var(--white-text);
+}
+
+.frontdesk-action-card:hover .action-icon {
+    background: var(--gold-gradient);
+    color: var(--black);
+    transform: scale(1.1) rotate(5deg);
+    box-shadow: var(--gold-glow);
+}
+
+.frontdesk-action-card:hover .action-title {
+    color: var(--light-gold);
+}
+
+/* ==========================================================================
+   Room Cards (Guest / Available Rooms)
+   ========================================================================== */
+.room-card {
+    border: 1px solid var(--border-color);
+    background: var(--card-bg);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    transition: var(--transition-bounce);
+}
+
+.room-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--primary-gold);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), 0 0 20px rgba(212, 175, 55, 0.2);
+}
+
+.room-card .room-img-container {
+    position: relative;
+    overflow: hidden;
+    height: 220px;
+}
+
+.room-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition-smooth);
+}
+
+.room-card:hover img {
+    transform: scale(1.08);
+}
+
+.room-price {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--light-gold);
+}
+
+/* ==========================================================================
+   Utility Classes
+   ========================================================================== */
+.text-gold {
+    color: var(--primary-gold) !important;
+}
+
+.text-gold-light {
+    color: var(--light-gold) !important;
+}
+
+.border-gold {
+    border-color: var(--primary-gold) !important;
+}
+
+.bg-dark-card {
+    background-color: var(--card-bg) !important;
+}
+
+.border-dark {
+    border-color: var(--border-color) !important;
+}
+
+.text-muted {
+    color: #9E9E9E !important;
+}
+
+
+/* ==========================================================================
+   Additional Luxury Guest & High-Contrast Tweaks
+   ========================================================================== */
+.font-outfit {
+    font-family: 'Outfit', sans-serif !important;
+}
+
+.text-white-50 {
+    color: rgba(255, 255, 255, 0.7) !important;
+}
+
+.form-control::placeholder,
+.form-select::placeholder {
+    color: #888888 !important;
+    opacity: 1;
+}
+
+.table-responsive {
+    border-radius: 14px;
+    overflow-x: auto;
+}
+
+/* Ensure all link and action buttons maintain high contrast */
+.btn-outline-primary {
+    border: 1.5px solid var(--primary-gold) !important;
+    color: var(--light-gold) !important;
+    background: transparent !important;
+}
+
+.btn-outline-primary:hover,
+.btn-outline-primary:focus {
+    background: var(--gold-gradient) !important;
+    color: var(--black) !important;
+    border-color: var(--primary-gold) !important;
+    box-shadow: var(--gold-glow) !important;
+}
+
+/* Modal text and background protection */
+.modal-body {
+    color: var(--white-text);
+}
+
+.modal-body label {
+    color: var(--light-gold);
+}
